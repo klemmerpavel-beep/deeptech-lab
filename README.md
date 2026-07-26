@@ -1,50 +1,44 @@
 # deeptech-lab
 
-## Claude Code plugin: UI/UX Pro Max
+## Claude Code plugins
 
-This repository is configured to use the [**ui-ux-pro-max**](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
-Claude Code plugin — a UI/UX design-intelligence skill (84 styles, 192 palettes,
-74 font pairings, 25 charts, and stack guidelines for React, Next.js, Vue, Svelte,
-SwiftUI, Flutter, Tailwind, shadcn/ui, and more).
+This repository is configured to use several Claude Code plugins at **project
+scope**, so the setup is shared with everyone who works in the repo. The
+configuration lives in [`.claude/settings.json`](.claude/settings.json):
+`extraKnownMarketplaces` registers each marketplace, and `enabledPlugins` marks
+each plugin as enabled for the project.
 
-The configuration lives in [`.claude/settings.json`](.claude/settings.json) at
-**project scope**, so it is shared with everyone who works in this repo:
+| Plugin | Marketplace | Source repo | What it provides |
+|---|---|---|---|
+| `ui-ux-pro-max` | `ui-ux-pro-max-skill` | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | UI/UX design intelligence: 84 styles, 192 palettes, 74 font pairings, charts, and stack guidelines (React, Next.js, Vue, Svelte, SwiftUI, Flutter, Tailwind, shadcn/ui, …) |
+| `document-skills` | `anthropic-agent-skills` | [`anthropics/skills`](https://github.com/anthropics/skills) | Document processing suite: Word (docx), Excel (xlsx), PowerPoint (pptx), and PDF |
+| `example-skills` | `anthropic-agent-skills` | [`anthropics/skills`](https://github.com/anthropics/skills) | Example skills: skill creation, MCP building, visual/canvas design, artifact building, web testing, and more |
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "ui-ux-pro-max-skill": {
-      "source": { "source": "github", "repo": "nextlevelbuilder/ui-ux-pro-max-skill" }
-    }
-  },
-  "enabledPlugins": {
-    "ui-ux-pro-max@ui-ux-pro-max-skill": true
-  }
-}
-```
+### Activating them
 
-- `extraKnownMarketplaces` registers the marketplace that hosts the plugin.
-- `enabledPlugins` marks the plugin as enabled for this project.
-
-### Activating it
-
-Because the plugin comes from an external GitHub source, Claude Code does not run
+Because these plugins come from external GitHub sources, Claude Code does not run
 third-party code silently. The first time you open this repo and trust the folder,
-Claude Code prompts you to install the plugin. To install it explicitly:
+Claude Code prompts you to install them. To install everything explicitly:
 
 ```
+# UI/UX Pro Max
 /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+
+# Anthropic agent skills
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+/plugin install example-skills@anthropic-agent-skills
 ```
 
-Then run `/reload-plugins` (or restart Claude Code) to activate it.
+Then run `/reload-plugins` (or restart Claude Code) to activate them.
 
-### Managing it
+### Managing them
 
 ```
-/plugin list                                 # see installed plugins
-/plugin disable ui-ux-pro-max@ui-ux-pro-max-skill
-/plugin marketplace update ui-ux-pro-max-skill
+/plugin list                                  # see installed plugins
+/plugin disable <plugin>@<marketplace>        # disable without uninstalling
+/plugin marketplace update <marketplace>      # refresh a marketplace
 ```
 
 > Plugins can execute code with your privileges — only install from sources you trust.
