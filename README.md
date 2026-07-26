@@ -1,5 +1,27 @@
 # deeptech-lab
 
+## Онлайн Кошелёк — Telegram AI Finance Assistant
+
+Интеллектуальная система персонального управления финансами. Пользователь отправляет в
+Telegram текстовые сообщения, голосовые, фотографии чеков, PDF и документы — система сама
+распознаёт данные, категоризирует расходы, строит аналитику и даёт персональные
+финансовые рекомендации. Второй интерфейс — веб-дашборд SaaS.
+
+**Текущая стадия:** Discovery. Кода пока нет — идёт проектирование по методологии
+«интервью до 95% понимания → документация → разработка».
+
+📖 **Документация: [`docs/00-index.md`](docs/00-index.md)**
+
+| Что | Где |
+|---|---|
+| Продуктовое описание, user stories, MVP scope | [`docs/01-product-description.md`](docs/01-product-description.md) |
+| Архитектура, потоки данных, сущности | [`docs/02-technical-description.md`](docs/02-technical-description.md) |
+| Журнал интервью и реестр требований | [`docs/discovery/`](docs/discovery/) |
+| Архитектурные решения (ADR) | [`docs/adr/`](docs/adr/) |
+| Исходные `.docx` в неизменном виде | [`source-docs/`](source-docs/) |
+
+---
+
 ## Claude Code plugins
 
 This repository is configured to use several Claude Code plugins at **project
