@@ -2,3 +2,17 @@
 # .claude/settings.json, which IS committed and shared with the team).
 .claude/settings.local.json
 .claude/plugins/
+
+# Секреты: токен бота и ключи AI-провайдеров хранятся вне репозитория (NFR-04)
+.env
+.env.local
+
+# Зависимости и сборка
+node_modules/
+dist/
+
+# База данных пользователя — личные финансы в репозиторий не попадают
+data/
+*.db
+*.db-shm
+*.db-wal
